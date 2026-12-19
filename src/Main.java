@@ -1,4 +1,6 @@
+
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class Main {
 
@@ -11,10 +13,9 @@ public class Main {
         System.out.println("     Emergency Response Simulator");
         System.out.println("======================================");
 
-        // Create manager object
         RescueOpsManager manager = new RescueOpsManager();
 
-        // Create incident objects
+        // Sample incidents
         Incident incident1 = new Incident(
             101, "Medical", "University Block B",
             "Simulated medical emergency", "High", "Reported"
@@ -30,99 +31,132 @@ public class Main {
             "Simulated traffic accident", "Medium", "Reported"
         );
 
-        // Add incidents to the manager
-        manager.addIncident(incident1);
-        manager.addIncident(incident2);
-        manager.addIncident(incident3);
+        manager.registerIncident(incident1);
+        manager.registerIncident(incident2);
+        manager.registerIncident(incident3);
 
         int choice = 0;
 
-        // Repeat the menu until the user chooses 4
-     while (choice != 5) {
+        while (choice != 5) {
 
-         System.out.println("\n========== MAIN MENU ==========");
-System.out.println("1. Display All Incidents");
-System.out.println("2. Register New Incident");
-System.out.println("3. Search Incident");
-System.out.println("4. Update Incident Status");
-System.out.println("5. Exit");
-System.out.print("Enter your choice: ");
+            System.out.println("\n========== MAIN MENU ==========");
+            System.out.println("1. Display All Incidents");
+            System.out.println("2. Register New Incident");
+            System.out.println("3. Search Incident");
+            System.out.println("4. Update Incident Status");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
 
-            choice = input.nextInt();
-if (choice == 1) {
+            try {
+                choice = input.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid choice! Please enter a number.");
+                input.nextLine();
+                continue;
+            }
 
-    manager.displayAllIncidents();
+            if (choice == 1) {
 
-} else if (choice == 2) {
+                manager.displayAllIncidents();
 
-    System.out.print("Enter incident ID: ");
-    int id = input.nextInt();
-    input.nextLine();
+            } else if (choice == 2) {
 
-    System.out.print("Enter incident type: ");
-    String type = input.nextLine();
+                System.out.print("Enter incident ID: ");
 
-    System.out.print("Enter location: ");
-    String location = input.nextLine();
+                int id;
 
-    System.out.print("Enter description: ");
-    String description = input.nextLine();
-System.out.print("Enter priority (High/Medium/Low): ");
-String priority = input.nextLine();
+                try {
+                    id = input.nextInt();
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid ID! Please enter a number.");
+                    input.nextLine();
+                    continue;
+                }
 
-if (!priority.equals("High")
-        && !priority.equals("Medium")
-        && !priority.equals("Low")) {
+                input.nextLine();
 
-    System.out.println("Invalid priority! Using Medium by default.");
-    priority = "Medium";
-}
+                System.out.print("Enter incident type: ");
+                String type = input.nextLine();
 
-  
-System.out.print("Enter status (Reported/In Progress/Resolved): ");
-String status = input.nextLine();
+                System.out.print("Enter location: ");
+                String location = input.nextLine();
 
-if (!status.equals("Reported")
-        && !status.equals("In Progress")
-        && !status.equals("Resolved")) {
+                System.out.print("Enter description: ");
+                String description = input.nextLine();
 
-    System.out.println("Invalid status! Using Reported by default.");
-    status = "Reported";
-}
+                System.out.print("Enter priority (High/Medium/Low): ");
+                String priority = input.nextLine();
 
-Incident newIncident = new Incident(
-    id, type, location, description, priority, status
-);
+                if (!priority.equalsIgnoreCase("High")
+                        && !priority.equalsIgnoreCase("Medium")
+                        && !priority.equalsIgnoreCase("Low")) {
 
-manager.registerIncident(newIncident);
+                    System.out.println("Invalid priority! Using Medium by default.");
+                    priority = "Medium";
+                }
 
+                System.out.print("Enter status (Reported/In Progress/Resolved): ");
+                String status = input.nextLine();
 
-} else if (choice == 3) {
+                if (!status.equalsIgnoreCase("Reported")
+                        && !status.equalsIgnoreCase("In Progress")
+                        && !status.equalsIgnoreCase("Resolved")) {
 
-    System.out.print("Enter incident ID to search: ");
-    int id = input.nextInt();
+                    System.out.println("Invalid status! Using Reported by default.");
+                    status = "Reported";
+                }
 
-    manager.searchIncident(id);
+                Incident newIncident = new Incident(
+                    id, type, location, description, priority, status
+                );
 
-} else if (choice == 4) {
+                manager.registerIncident(newIncident);
 
-    System.out.print("Enter incident ID to update: ");
-    int id = input.nextInt();
-    input.nextLine();
+            } else if (choice == 3) {
 
-    System.out.print("Enter new status: ");
-    String status = input.nextLine();
+                System.out.print("Enter incident ID to search: ");
 
-    manager.updateIncidentStatus(id, status);
+                int id;
 
-} else if (choice == 5) {
+                try {
+                    id = input.nextInt();
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid ID! Please enter a number.");
+                    input.nextLine();
+                    continue;
+                }
 
-    System.out.println("Exiting RescueOps. Goodbye!");
+                manager.searchIncident(id);
 
-} else {
+            } else if (choice == 4) {
 
-    System.out.println("Invalid choice. Please select 1-5.");
-}
+                System.out.print("Enter incident ID to update: ");
+
+                int id;
+
+                try {
+                    id = input.nextInt();
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid ID! Please enter a number.");
+                    input.nextLine();
+                    continue;
+                }
+
+                input.nextLine();
+
+                System.out.print("Enter new status: ");
+                String status = input.nextLine();
+
+                manager.updateIncidentStatus(id, status);
+
+            } else if (choice == 5) {
+
+                System.out.println("Exiting RescueOps. Goodbye!");
+
+            } else {
+
+                System.out.println("Invalid choice. Please select 1-5.");
+            }
         }
 
         input.close();

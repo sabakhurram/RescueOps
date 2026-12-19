@@ -1,14 +1,15 @@
+
 public class Incident {
 
-    // Incident information
-    int incidentId;
-    String incidentType;
-    String location;
-    String description;
-    String priority;
-    String status;
+    // Private attributes (Encapsulation)
+    private int incidentId;
+    private String incidentType;
+    private String location;
+    private String description;
+    private String priority;
+    private String status;
 
-    // Constructor
+    // Parameterized constructor
     public Incident(int incidentId, String incidentType,
                     String location, String description,
                     String priority, String status) {
@@ -18,6 +19,36 @@ public class Incident {
         this.location = location;
         this.description = description;
         this.priority = priority;
+        this.status = status;
+    }
+
+    // Getters
+    public int getIncidentId() {
+        return incidentId;
+    }
+
+    public String getIncidentType() {
+        return incidentType;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    // Setters
+    public void setStatus(String status) {
         this.status = status;
     }
 
