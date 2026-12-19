@@ -1,2 +1,3 @@
-104|medical|university|fire in library|medium|In Progress|201
-103|traffic|gate|car accident|low|In Progress|203
+104|medical|university|fire in library|medium|Resolved|Guest|201
+103|traffic|gate|car accident|low|In Progress|Guest|203
+105|Medical|hospital|A student has collapsed near the main library. The student is unconscious and needs immediate medical assistance.|Medium|Resolved|saba@123|201

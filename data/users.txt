@@ -1,0 +1,5 @@
+RescueOps Administrator|admin@rescueops.local|2judZG+GETkF2Rdo2f3bTA==:bE3/ZRrUHBo8HtMbWhaEB52ylBrcZXxXyeMopWLBeqA=|MANAGEMENT|0
+Emergency Medical Team|team201@rescueops.local|h8G+BAAVApXFHMN4zNJhOg==:rOCrGA8JiQTkG9VSw7ih1RgokSpxp9lGSYfC7Dgres0=|RESPONSE_TEAM|201
+Emergency Firefighting Team|team202@rescueops.local|+UlEpAcq9Qe5zkDAm5gL0g==:EI0AMPKnrh8Q0uYbv7ul++HVIgedTEw4PjtRa7ST0Ao=|RESPONSE_TEAM|202
+Emergency Traffic Response Team|team203@rescueops.local|dXdQxRu1/Y1vnwYxIuYVnQ==:82aw1t4WIqjnW4akcFYFLX1r946wZr/Ui4tihEvK4Y8=|RESPONSE_TEAM|203
+saba khurram|saba@123|UiS2FLkwAXJMiDZFsc3huQ==:i3j/RFoEpWgZ+PtxJn8SJO5zQd+q/3s98bzXa+nByEI=|USER|0

@@ -21,7 +21,7 @@ public class RescueOpsManager {
         for (int i = 0; i < incidents.size(); i++) {
             if (incidents.get(i).getIncidentId()
                     == incident.getIncidentId()) {
-                System.out.println("Error: This incident ID already exists!");
+                System.out.println("Incident ID already exists!");
                 return;
             }
         }
@@ -48,20 +48,14 @@ public class RescueOpsManager {
 
     public void searchIncident(int searchId) {
 
-        boolean found = false;
-
         for (int i = 0; i < incidents.size(); i++) {
             if (incidents.get(i).getIncidentId() == searchId) {
-                System.out.println("\n--- Incident Found ---");
                 incidents.get(i).displayIncident();
-                found = true;
-                break;
+                return;
             }
         }
 
-        if (!found) {
-            System.out.println("\nIncident not found.");
-        }
+        System.out.println("Incident not found.");
     }
 
     public void updateIncidentStatus(int searchId, String newStatus) {
@@ -69,25 +63,60 @@ public class RescueOpsManager {
         if (!newStatus.equalsIgnoreCase("Reported")
                 && !newStatus.equalsIgnoreCase("In Progress")
                 && !newStatus.equalsIgnoreCase("Resolved")) {
-            System.out.println("Invalid status! Use Reported, In Progress, or Resolved.");
+
+            System.out.println("Invalid status!");
             return;
         }
 
-        boolean found = false;
-
         for (int i = 0; i < incidents.size(); i++) {
+
             if (incidents.get(i).getIncidentId() == searchId) {
+
                 incidents.get(i).setStatus(newStatus);
-                System.out.println("Incident status updated successfully.");
-                found = true;
+                System.out.println("Incident status updated.");
                 saveData();
-                break;
+                return;
             }
         }
 
-        if (!found) {
-            System.out.println("Incident not found. Status not updated.");
+        System.out.println("Incident not found.");
+    }
+
+    // Retrieve incidents reported by a particular user
+    public ArrayList<Incident> getIncidentsForUser(String email) {
+
+        ArrayList<Incident> userIncidents = new ArrayList<>();
+
+        for (int i = 0; i < incidents.size(); i++) {
+
+            if (incidents.get(i).getReportedBy()
+                    .equalsIgnoreCase(email)) {
+
+                userIncidents.add(incidents.get(i));
+            }
         }
+
+        return userIncidents;
+    }
+
+    // Retrieve incidents assigned to a particular team
+    public ArrayList<Incident> getIncidentsForTeam(int teamId) {
+
+        ArrayList<Incident> teamIncidents = new ArrayList<>();
+
+        for (int i = 0; i < incidents.size(); i++) {
+
+            ResponseTeam assignedTeam =
+                    incidents.get(i).getAssignedTeam();
+
+            if (assignedTeam != null
+                    && assignedTeam.getTeamId() == teamId) {
+
+                teamIncidents.add(incidents.get(i));
+            }
+        }
+
+        return teamIncidents;
     }
 
     // =====================================
@@ -97,14 +126,15 @@ public class RescueOpsManager {
     public void registerTeam(ResponseTeam team) {
 
         for (int i = 0; i < teams.size(); i++) {
+
             if (teams.get(i).getTeamId() == team.getTeamId()) {
-                System.out.println("Error: This team ID already exists!");
+                System.out.println("Team ID already exists!");
                 return;
             }
         }
 
         teams.add(team);
-        System.out.println("Response team registered successfully!");
+        System.out.println("Response team registered!");
         saveData();
     }
 
@@ -121,11 +151,12 @@ public class RescueOpsManager {
         }
     }
 
-    // Check whether a team type already exists
     public boolean hasTeamType(String teamType) {
 
         for (int i = 0; i < teams.size(); i++) {
-            if (teams.get(i).getTeamType().equalsIgnoreCase(teamType)) {
+
+            if (teams.get(i).getTeamType()
+                    .equalsIgnoreCase(teamType)) {
                 return true;
             }
         }
@@ -142,8 +173,8 @@ public class RescueOpsManager {
         Incident selectedIncident = null;
         ResponseTeam selectedTeam = null;
 
-        // Find incident
         for (int i = 0; i < incidents.size(); i++) {
+
             if (incidents.get(i).getIncidentId() == incidentId) {
                 selectedIncident = incidents.get(i);
                 break;
@@ -155,8 +186,8 @@ public class RescueOpsManager {
             return;
         }
 
-        // Find team
         for (int i = 0; i < teams.size(); i++) {
+
             if (teams.get(i).getTeamId() == teamId) {
                 selectedTeam = teams.get(i);
                 break;
@@ -168,7 +199,6 @@ public class RescueOpsManager {
             return;
         }
 
-        // Check team compatibility
         String incidentType = selectedIncident.getIncidentType();
         String teamType = selectedTeam.getTeamType();
 
@@ -192,10 +222,7 @@ public class RescueOpsManager {
         selectedIncident.assignTeam(selectedTeam);
         selectedIncident.setStatus("In Progress");
 
-        System.out.println("\nTeam assigned successfully!");
-        System.out.println("Incident: " + selectedIncident.getIncidentId());
-        System.out.println("Assigned Team: " + selectedTeam.getTeamName());
-
+        System.out.println("Team assigned successfully!");
         saveData();
     }
 
@@ -214,12 +241,12 @@ public class RescueOpsManager {
         try {
             saveTeams();
             saveIncidents();
+
         } catch (IOException e) {
             System.out.println("Error saving data: " + e.getMessage());
         }
     }
 
-    // Save all three types of teams
     private void saveTeams() throws IOException {
 
         try (BufferedWriter writer = new BufferedWriter(
@@ -243,7 +270,8 @@ public class RescueOpsManager {
 
                 } else if (team instanceof FirefighterTeam) {
 
-                    FirefighterTeam firefighter = (FirefighterTeam) team;
+                    FirefighterTeam firefighter =
+                            (FirefighterTeam) team;
 
                     record = "FIREFIGHTER|" +
                             team.getTeamId() + "|" +
@@ -272,7 +300,7 @@ public class RescueOpsManager {
         }
     }
 
-    // Save all incidents
+    // Save reporter email and assigned team ID
     private void saveIncidents() throws IOException {
 
         try (BufferedWriter writer = new BufferedWriter(
@@ -285,7 +313,8 @@ public class RescueOpsManager {
                 int assignedTeamId = 0;
 
                 if (incident.getAssignedTeam() != null) {
-                    assignedTeamId = incident.getAssignedTeam().getTeamId();
+                    assignedTeamId =
+                            incident.getAssignedTeam().getTeamId();
                 }
 
                 writer.write(
@@ -295,6 +324,7 @@ public class RescueOpsManager {
                     cleanField(incident.getDescription()) + "|" +
                     cleanField(incident.getPriority()) + "|" +
                     cleanField(incident.getStatus()) + "|" +
+                    cleanField(incident.getReportedBy()) + "|" +
                     assignedTeamId
                 );
 
@@ -304,6 +334,7 @@ public class RescueOpsManager {
     }
 
     private String cleanField(String value) {
+
         return value.replace("|", "/")
                     .replace("\n", " ")
                     .replace("\r", " ");
@@ -332,7 +363,6 @@ public class RescueOpsManager {
         System.out.println("Incidents loaded: " + incidents.size());
     }
 
-    // Load teams before incidents
     private void loadTeams() {
 
         File file = new File("data/teams.txt");
@@ -362,33 +392,27 @@ public class RescueOpsManager {
 
                     if (data[0].equals("MEDICAL")) {
 
-                        MedicalTeam team = new MedicalTeam(
+                        teams.add(new MedicalTeam(
                             id, name, location,
                             Integer.parseInt(data[4]),
                             Integer.parseInt(data[5])
-                        );
-
-                        teams.add(team);
+                        ));
 
                     } else if (data[0].equals("FIREFIGHTER")) {
 
-                        FirefighterTeam team = new FirefighterTeam(
+                        teams.add(new FirefighterTeam(
                             id, name, location,
                             Integer.parseInt(data[4]),
                             data[5]
-                        );
-
-                        teams.add(team);
+                        ));
 
                     } else if (data[0].equals("TRAFFIC")) {
 
-                        TrafficTeam team = new TrafficTeam(
+                        teams.add(new TrafficTeam(
                             id, name, location,
                             Integer.parseInt(data[4]),
                             data[5]
-                        );
-
-                        teams.add(team);
+                        ));
                     }
 
                 } catch (Exception e) {
@@ -401,7 +425,6 @@ public class RescueOpsManager {
         }
     }
 
-    // Load incidents and reconnect assigned teams
     private void loadIncidents() {
 
         File file = new File("data/incidents.txt");
@@ -421,11 +444,22 @@ public class RescueOpsManager {
 
                     String[] data = line.split("\\|", -1);
 
-                    if (data.length != 7) {
+                    // Support old seven-field and new eight-field records
+                    if (data.length != 7 && data.length != 8) {
                         continue;
                     }
 
                     int id = Integer.parseInt(data[0]);
+
+                    String reporter = "Guest";
+                    int assignedTeamId;
+
+                    if (data.length == 8) {
+                        reporter = data[6];
+                        assignedTeamId = Integer.parseInt(data[7]);
+                    } else {
+                        assignedTeamId = Integer.parseInt(data[6]);
+                    }
 
                     Incident incident = new Incident(
                         id,
@@ -433,12 +467,11 @@ public class RescueOpsManager {
                         data[2],
                         data[3],
                         data[4],
-                        data[5]
+                        data[5],
+                        reporter
                     );
 
-                    int assignedTeamId = Integer.parseInt(data[6]);
-
-                    // Reconnect the assigned team
+                    // Reconnect assigned team
                     for (int i = 0; i < teams.size(); i++) {
 
                         if (teams.get(i).getTeamId() == assignedTeamId
@@ -464,4 +497,28 @@ public class RescueOpsManager {
     public int getTeamCount() {
         return teams.size();
     }
+    // Return all registered response teams
+public ArrayList<ResponseTeam> getAllTeams() {
+    return teams;
+}
+
+// Return all registered incidents
+public ArrayList<Incident> getAllIncidents() {
+    return incidents;
+}
+
+// Generate the next available incident ID
+public int getNextIncidentId() {
+
+    int highestId = 0;
+
+    for (int i = 0; i < incidents.size(); i++) {
+
+        if (incidents.get(i).getIncidentId() > highestId) {
+            highestId = incidents.get(i).getIncidentId();
+        }
+    }
+
+    return highestId + 1;
+}
 }
