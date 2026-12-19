@@ -1,0 +1,3 @@
+MEDICAL|201|Emergency Medical Team|University Hospital|3|5
+FIREFIGHTER|202|Emergency Firefighting Team|University Science Block|8|Fire Extinguishers and Water Hoses
+TRAFFIC|203|Emergency Traffic Response Team|University Main Gate|4|Traffic Cones, First Aid Kit and Reflective Vests

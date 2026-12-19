@@ -15,54 +15,83 @@ public class Main {
 
         RescueOpsManager manager = new RescueOpsManager();
 
-        // Sample incidents
-        Incident incident1 = new Incident(
-            101, "Medical", "University Block B",
-            "Simulated medical emergency", "High", "Reported"
-        );
+        // LOAD PREVIOUSLY SAVED DATA
+        manager.loadData();
 
-        Incident incident2 = new Incident(
-            102, "Fire", "University Cafeteria",
-            "Simulated fire alarm", "High", "Reported"
-        );
+        // CREATE MISSING DEFAULT TEAMS
 
-        Incident incident3 = new Incident(
-            103, "Traffic", "University Main Gate",
-            "Simulated traffic accident", "Medium", "Reported"
-        );
+        if (!manager.hasTeamType("Medical")) {
 
-        manager.registerIncident(incident1);
-        manager.registerIncident(incident2);
-        manager.registerIncident(incident3);
+            MedicalTeam medicalTeam = new MedicalTeam(
+                201,
+                "Emergency Medical Team",
+                "University Hospital",
+                3,
+                5
+            );
 
+            manager.registerTeam(medicalTeam);
+        }
+
+        if (!manager.hasTeamType("Firefighting")) {
+
+            FirefighterTeam firefighterTeam = new FirefighterTeam(
+                202,
+                "Emergency Firefighting Team",
+                "University Science Block",
+                8,
+                "Fire Extinguishers and Water Hoses"
+            );
+
+            manager.registerTeam(firefighterTeam);
+        }
+
+        if (!manager.hasTeamType("Traffic")) {
+
+            TrafficTeam trafficTeam = new TrafficTeam(
+                203,
+                "Emergency Traffic Response Team",
+                "University Main Gate",
+                4,
+                "Traffic Cones, First Aid Kit and Reflective Vests"
+            );
+
+            manager.registerTeam(trafficTeam);
+        }
+
+        // MAIN MENU
         int choice = 0;
 
-        while (choice != 5) {
+        while (choice != 7) {
 
-            System.out.println("\n========== MAIN MENU ==========");
+            System.out.println("\n========== RESCUEOPS MAIN MENU ==========");
             System.out.println("1. Display All Incidents");
             System.out.println("2. Register New Incident");
             System.out.println("3. Search Incident");
             System.out.println("4. Update Incident Status");
-            System.out.println("5. Exit");
+            System.out.println("5. Display All Response Teams");
+            System.out.println("6. Assign Team to Incident");
+            System.out.println("7. Exit");
+
             System.out.print("Enter your choice: ");
 
             try {
                 choice = input.nextInt();
+
             } catch (InputMismatchException e) {
+
                 System.out.println("Invalid choice! Please enter a number.");
                 input.nextLine();
                 continue;
             }
 
             if (choice == 1) {
-
                 manager.displayAllIncidents();
+            }
 
-            } else if (choice == 2) {
+            else if (choice == 2) {
 
                 System.out.print("Enter incident ID: ");
-
                 int id;
 
                 try {
@@ -75,7 +104,7 @@ public class Main {
 
                 input.nextLine();
 
-                System.out.print("Enter incident type: ");
+                System.out.print("Enter incident type (Medical/Fire/Traffic): ");
                 String type = input.nextLine();
 
                 System.out.print("Enter location: ");
@@ -106,16 +135,22 @@ public class Main {
                     status = "Reported";
                 }
 
-                Incident newIncident = new Incident(
-                    id, type, location, description, priority, status
-                );
+                try {
 
-                manager.registerIncident(newIncident);
+                    Incident newIncident = new Incident(
+                        id, type, location, description, priority, status
+                    );
 
-            } else if (choice == 3) {
+                    manager.registerIncident(newIncident);
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
+            }
+
+            else if (choice == 3) {
 
                 System.out.print("Enter incident ID to search: ");
-
                 int id;
 
                 try {
@@ -127,11 +162,11 @@ public class Main {
                 }
 
                 manager.searchIncident(id);
+            }
 
-            } else if (choice == 4) {
+            else if (choice == 4) {
 
                 System.out.print("Enter incident ID to update: ");
-
                 int id;
 
                 try {
@@ -148,14 +183,51 @@ public class Main {
                 String status = input.nextLine();
 
                 manager.updateIncidentStatus(id, status);
+            }
 
-            } else if (choice == 5) {
+            else if (choice == 5) {
+                manager.displayAllTeams();
+            }
 
+            else if (choice == 6) {
+
+                System.out.println("\n========== AVAILABLE INCIDENTS ==========");
+                manager.displayAllIncidents();
+
+                System.out.println("\n========== AVAILABLE RESPONSE TEAMS ==========");
+                manager.displayAllTeams();
+
+                System.out.print("\nEnter incident ID: ");
+                int incidentId;
+
+                try {
+                    incidentId = input.nextInt();
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid incident ID!");
+                    input.nextLine();
+                    continue;
+                }
+
+                System.out.print("Enter response team ID: ");
+                int teamId;
+
+                try {
+                    teamId = input.nextInt();
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid team ID!");
+                    input.nextLine();
+                    continue;
+                }
+
+                manager.assignTeamToIncident(incidentId, teamId);
+            }
+
+            else if (choice == 7) {
                 System.out.println("Exiting RescueOps. Goodbye!");
+            }
 
-            } else {
-
-                System.out.println("Invalid choice. Please select 1-5.");
+            else {
+                System.out.println("Invalid choice. Please select 1-7.");
             }
         }
 
