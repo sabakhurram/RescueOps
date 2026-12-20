@@ -9,3 +9,7 @@ bin/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# User account data
+data/users.txt
