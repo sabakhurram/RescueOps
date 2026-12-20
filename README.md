@@ -128,7 +128,7 @@ The application loads saved records when it starts and saves changes locally.
 **1. Clone the repository**
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/sabakhurram/RescueOps
 ```
 
 **2. Navigate to the project directory**
